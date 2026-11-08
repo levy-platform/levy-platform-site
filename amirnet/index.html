@@ -543,7 +543,7 @@ let FB=null; const OWNER_KEY="amirnet-owner";
 const FB_ERR={"auth/invalid-email":"כתובת האימייל לא תקינה.","auth/missing-password":"צריך להזין סיסמה.","auth/weak-password":"הסיסמה צריכה להכיל לפחות 6 תווים.","auth/email-already-in-use":"כבר יש חשבון עם האימייל הזה. אפשר להתחבר.","auth/invalid-credential":"האימייל או הסיסמה שגויים.","auth/wrong-password":"האימייל או הסיסמה שגויים.","auth/user-not-found":"לא נמצא חשבון עם האימייל הזה.","auth/too-many-requests":"יותר מדי ניסיונות. כדאי לנסות שוב בעוד כמה דקות.","auth/network-request-failed":"אין חיבור לאינטרנט. כדאי לנסות שוב."};
 function resetState(){const fresh={plan:{},srs:{},intro:{day:0,n:0},stats:{sc:{n:0,c:0},rs:{n:0,c:0},rc:{n:0,c:0}},days:{},results:[],errors:[],seen:{},gen:[],lessons:{},essays:[],daily:{},settings:{},updatedAt:0};merge(fresh);try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
 function initFirebase(){
-  if(window.claude||!window.firebase||!window.FIREBASE_CONFIG)return;
+  if(window.claude||window.SUPABASE||!window.firebase||!window.FIREBASE_CONFIG)return;
   try{
     firebase.initializeApp(window.FIREBASE_CONFIG);
     const auth=firebase.auth(), db=firebase.firestore();
@@ -565,6 +565,98 @@ function initFirebase(){
       if(!XM)render();
     });
   }catch(e){FB=null}
+}
+/* ---------- Supabase accounts + state sync (SaaS build) ----------
+   State is saved as parts (core, srs_0..3, seen, results, errors, gen, essays); only parts whose
+   content changed are sent. Word progress (srs) merges per word by its own timestamp. */
+const PARTS_LIST=["seen","results","errors","gen","essays"];
+const srsBucket=w=>{let h=0;for(let i=0;i<w.length;i++)h=(h*31+w.charCodeAt(i))|0;return "srs_"+(Math.abs(h)%4)};
+function splitState(o){
+  const parts={core:{}}; for(let i=0;i<4;i++)parts["srs_"+i]={};
+  for(const k of Object.keys(o)){ if(k==="srs")continue; if(PARTS_LIST.includes(k))parts[k]=o[k]; else parts.core[k]=o[k]; }
+  for(const w in (o.srs||{})) parts[srsBucket(w)][w]=o.srs[w];
+  return parts;
+}
+function joinState(rows){
+  const o={srs:{}};
+  for(const r of rows){ if(r.part==="core")Object.assign(o,r.data); else if(r.part.startsWith("srs_"))Object.assign(o.srs,r.data); else o[r.part]=r.data; }
+  return o;
+}
+function mergeSrs(a,b){const out=Object.assign({},a);for(const w in b){const x=out[w],y=b[w];if(!x||(y.t||0)>(x.t||0))out[w]=y}return out}
+const SB_PUSHED=LS+"-pushed";
+function makeSupabaseRemote(sb,uid){
+  let pushed={}; try{pushed=JSON.parse(localStorage.getItem(SB_PUSHED)||"{}")}catch(e){}
+  if(pushed._uid!==uid) pushed={_uid:uid};
+  return {
+    async set(o){
+      const parts=splitState(o), rows=[];
+      for(const k in parts){const j=JSON.stringify(parts[k]); if(pushed[k]!==j) rows.push({user_id:uid,part:k,data:parts[k],client_ts:o.updatedAt||Date.now(),_j:j})}
+      if(!rows.length)return;
+      const {error}=await sb.from("user_state").upsert(rows.map(({_j,...r})=>r),{onConflict:"user_id,part"});
+      if(error) throw error;
+      for(const r of rows) pushed[r.part]=r._j;
+      try{localStorage.setItem(SB_PUSHED,JSON.stringify(pushed))}catch(e){}
+    },
+    async get(){
+      const {data,error}=await sb.from("user_state").select("part,data,client_ts").eq("user_id",uid);
+      if(error) throw error; return data||[];
+    },
+    markPushed(rows){for(const r of rows)pushed[r.part]=JSON.stringify(r.data);try{localStorage.setItem(SB_PUSHED,JSON.stringify(pushed))}catch(e){}}
+  };
+}
+const SB_ERR=[[/invalid login credentials/i,"auth/invalid-credential"],[/already registered|already been registered/i,"auth/email-already-in-use"],[/password should be|weak password/i,"auth/weak-password"],[/invalid format|validate email|email address .* is invalid/i,"auth/invalid-email"],[/rate limit|too many/i,"auth/too-many-requests"],[/failed to fetch|network/i,"auth/network-request-failed"],[/email not confirmed/i,"auth/email-not-confirmed"]];
+FB_ERR["auth/email-not-confirmed"]="צריך לאשר את כתובת האימייל. בדוק את תיבת הדואר (גם בספאם).";
+function sbErr(e){const m=(e&&e.message)||"";for(const [re,code] of SB_ERR) if(re.test(m)) return Object.assign(new Error(m),{code});return Object.assign(new Error(m),{code:"auth/unknown"})}
+function initSupabase(){
+  if(window.claude||!window.SUPABASE||!window.supabase||!window.supabase.createClient)return;
+  try{
+    const kf=(u,o)=>fetch(u,Object.assign({},o,{keepalive:!!(o&&typeof o.body==="string"&&o.body.length<60000)}));
+    const sb=window.supabase.createClient(SUPABASE.url,SUPABASE.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true},global:{fetch:kf}});
+    const auth={
+      async signOut(){await sb.auth.signOut()},
+      async signInWithEmailAndPassword(email,password){const {error}=await sb.auth.signInWithPassword({email,password});if(error)throw sbErr(error)},
+      async createUserWithEmailAndPassword(email,password){
+        const {data,error}=await sb.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}});
+        if(error)throw sbErr(error);
+        if(!data.session) throw Object.assign(new Error("confirm"),{code:"auth/confirm-sent"});
+      },
+      async sendPasswordResetEmail(email){const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname+"#account"});if(error)throw sbErr(error)}
+    };
+    FB_ERR["auth/confirm-sent"]="שלחנו לך מייל אימות. לחץ על הקישור שבו, ואז תחזור לכאן מחובר.";
+    FB={auth,sb,user:null,msg:"",busy:false,mode:"in"};
+    let lastUid; // undefined until the first auth event, so a signed-out start still renders
+    sb.auth.onAuthStateChange((ev,session)=>{
+      const u=session&&session.user?{uid:session.user.id,email:session.user.email}:null;
+      const id=u?u.uid:null; if(id===lastUid)return; lastUid=id;
+      setTimeout(()=>attachSupabase(sb,u),0); // never await Supabase calls inside this callback
+    });
+    addEventListener("pagehide",()=>{if(remote){clearTimeout(pushTimer);pushRemote()}});
+    addEventListener("online",()=>{if(remote)pushRemote()});
+    document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&remote){clearTimeout(pushTimer);pushRemote()}});
+  }catch(e){FB=null}
+}
+async function attachSupabase(sb,u){
+  FB.user=u;
+  if(!u){remote=null;setSync("שמור במכשיר");if(!XM)render();return}
+  let owner=null;try{owner=localStorage.getItem(OWNER_KEY)}catch(e){}
+  if(owner&&owner!==u.uid){resetState();try{localStorage.removeItem(SB_PUSHED)}catch(e){}}
+  try{localStorage.setItem(OWNER_KEY,u.uid)}catch(e){}
+  const r=makeSupabaseRemote(sb,u.uid);
+  try{
+    setSync("טוען…");
+    const rows=await r.get();
+    const rts=rows.reduce((m,x)=>Math.max(m,+x.client_ts||0),0);
+    remote=r;
+    if(rows.length&&rts>S.updatedAt){
+      const ro=joinState(rows), remoteSrs=ro.srs; ro.srs=mergeSrs(remoteSrs,S.srs);
+      merge(JSON.parse(JSON.stringify(ro))); try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}
+      r.markPushed(rows); // what we just loaded is what the server has
+      if(JSON.stringify(S.srs)!==JSON.stringify(remoteSrs)) save(); // words learned here offline go up too
+      else setSync("מסונכרן לחשבון");
+    } else if(S.updatedAt>rts) pushRemote();
+    else setSync("מסונכרן לחשבון");
+  }catch(e){remote=null;setSync("לא נשמר בענן")}
+  if(!XM)render();
 }
 function accountHtml(){
   if(FB.user) return `<div class="row" style="flex-wrap:nowrap"><span class="lnum done" style="border-radius:50%;flex:none">${esc((FB.user.email||"?")[0].toUpperCase())}</span><div class="stack" style="gap:0;min-width:0;flex:1"><b class="en" style="overflow:hidden;text-overflow:ellipsis">${esc(FB.user.email||"")}</b><span class="small muted">ההתקדמות נשמרת ומסונכרנת בכל מכשיר</span></div><button class="btn sm ghost" id="fbOut">התנתקות</button></div>`;
@@ -588,7 +680,7 @@ function bindAccount(app){
   const rs=app.querySelector("#fbReset"); if(rs) rs.onclick=async()=>{const em=app.querySelector("#fbEmail").value.trim();if(!em){say("כתוב את האימייל שלך ואז לחץ שוב על \"שכחתי סיסמה\".");return}try{await FB.auth.sendPasswordResetEmail(em);say("נשלח אליך מייל לאיפוס הסיסמה.",true)}catch(e){say(FB_ERR[e.code]||"לא הצלחנו לשלוח מייל איפוס.")}};
   f.onsubmit=async e=>{e.preventDefault();const em=app.querySelector("#fbEmail").value.trim(),pw=app.querySelector("#fbPw").value;FB.busy=true;say("…",true);
     try{ if(FB.mode==="up") await FB.auth.createUserWithEmailAndPassword(em,pw); else await FB.auth.signInWithEmailAndPassword(em,pw); FB.msg=""; }
-    catch(err){say(FB_ERR[err.code]||"משהו השתבש. כדאי לנסות שוב.")}
+    catch(err){say(FB_ERR[err.code]||"משהו השתבש. כדאי לנסות שוב.",err.code==="auth/confirm-sent")}
     FB.busy=false;};
 }
 async function initRemote(){
@@ -928,6 +1020,7 @@ function buildQueue(){
 function grade(word,knew){
   const t=today(); let s=S.srs[word];
   if(!s){s={b:0,due:t};S.intro.n++;}
+  s.t=Date.now();
   if(knew){s.b=Math.min(6,s.b+1);s.due=t+BOX_DAYS[s.b];}
   else{s.b=0;s.due=t;W.queue.splice(Math.min(W.queue.length,4),0,word);}
   S.srs[word]=s; logWords(1); save();
@@ -1639,7 +1732,7 @@ function vLog(app){
   renderNav();
   await loadContent();
   render();
-  initFirebase(); initRemote(); initSample();
+  initSupabase(); initFirebase(); initRemote(); initSample();
   if(location.hash==="#account"){setTimeout(()=>{const el=$("#fbEmail");if(el){el.scrollIntoView({block:"center"});el.focus()}},50)}
 })();
 </script>
