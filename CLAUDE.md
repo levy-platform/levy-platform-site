@@ -5,6 +5,8 @@ Static marketing site for **levy-platform.com** (Levy Platform — custom busine
 
 ## Structure
 - `index.html` — the main site markup and copy: Hebrew, `lang="he" dir="rtl"`. Fonts: IBM Plex Sans Hebrew + IBM Plex Mono (Google Fonts). Icons are inline `<svg>`; MyIce screenshots live in `img/` (keep images as files, not base64).
+  - The hero and the story (`#story`) show the courier app: its screens are drawn in HTML inside `.iphone`, at the app's real size (390x844) and scaled with `--s`. Colors and sizes come from the app's design tokens. All names, addresses, phones and sums there are invented, keep it that way. The client, אדם הובלות, agreed to be named; the name appears in the project list. The four `.scr` screens match the four `.sstep` steps by order.
+  - The project list is `#projects`, at the end of the story section: one `<article class="proj">` per project.
 - `css/styles.css` — all styles for the main site (color tokens live in `:root` here). Linked from `index.html`'s `<head>`.
 - `js/main.js` — all JS for the main site, one IIFE, loaded with `defer` after GSAP + ScrollTrigger (cdnjs) and Lenis (jsdelivr), pinned versions with SRI hashes. Content must stay visible without JS: hidden start states apply only under `html.anim`, which the script adds once GSAP has loaded. Headlines are split by word (`data-split`), never by letter, because letter-splitting breaks Hebrew.
 - `docs/superpowers/specs/` — design spec for the v9 redesign, including the copy voice rules (address the reader as "אתם", no AI clichés).

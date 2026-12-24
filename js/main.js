@@ -34,7 +34,7 @@
   function onScroll(){ nav.classList.toggle('scrolled', scrollY > 10); }
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-  /* ---- MyIce story: active step drives the phone screen ---- */
+  /* ---- courier app story: active step drives the phone screen ---- */
   var steps = $$('.sstep'), screens = $$('.scr'), cycle = null, current = 0;
   function setStep(i){
     current = i;
@@ -106,8 +106,7 @@
   tl.to($$('[data-split] .wi', hero), { y: 0, duration: 1.1, ease: EASE, stagger: 0.07 })
     .to($$('[data-reveal]', hero), { opacity: 1, y: 0, duration: 1, ease: EASE, stagger: 0.1 }, '-=0.8');
   gsap.to('.hv', { y: -10, duration: 3.2, ease: 'sine.inOut', yoyo: true, repeat: -1 });
-  gsap.to('.ph-back', { y: -70, rotate: -9, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
-  gsap.to('.ph-front', { y: -25, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
+  gsap.to('.hero .iphone', { y: -30, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
 
   /* section headlines: words rise out of their masks */
   $$('[data-split]').forEach(function(h){
