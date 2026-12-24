@@ -64,15 +64,30 @@
   });
   if ($('.story')) storyIO.observe($('.story'));
 
-  /* ---- hero toasts: one "live" event at a time ---- */
-  var toasts = $$('.toast'), ti = 0;
-  if (toasts.length && !reduce) {
-    toasts[0].classList.add('show');
-    setInterval(function(){
-      toasts[ti].classList.remove('show');
-      ti = (ti + 1) % toasts.length;
-      toasts[ti].classList.add('show');
-    }, 2800);
+  /* ---- hero film: plays while on screen, and the captions follow it ---- */
+  var film = $('#film'), filmBtn = $('.film-btn'), toasts = $$('.toast'), stopped = reduce;
+  function filmState(){
+    filmBtn.classList.toggle('is-paused', film.paused);
+    filmBtn.setAttribute('aria-label', film.paused ? 'הפעלת הסרטון' : 'השהיית הסרטון');
+  }
+  function playFilm(){ var go = film.play(); if (go) go.catch(filmState); }
+  if (film) {
+    filmBtn.hidden = false; filmState();
+    film.addEventListener('play', filmState);
+    film.addEventListener('pause', filmState);
+    film.addEventListener('timeupdate', function(){
+      var on = 0;
+      toasts.forEach(function(t, k){ if (film.currentTime >= +t.dataset.at) on = k; });
+      toasts.forEach(function(t, k){ t.classList.toggle('show', k === on); });
+    });
+    filmBtn.addEventListener('click', function(){
+      stopped = !film.paused;
+      if (stopped) film.pause(); else playFilm();
+    });
+    new IntersectionObserver(function(entries){
+      if (!entries[entries.length - 1].isIntersecting) film.pause();
+      else if (!stopped) playFilm();
+    }, { threshold: 0.2 }).observe(film);
   }
 
   /* ---- everything below needs GSAP; without it the page stays static and complete ---- */
