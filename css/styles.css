@@ -975,6 +975,10 @@ html[lang=en] .hand,html[lang=en] .a-paper u{font-family:'Caveat',cursive}
 @media(max-height:30em) and (max-width:58.75em){.flow .clk{top:0}}
 
 .day-end{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:20px 26px;margin-top:clamp(48px,7vw,110px);padding-top:32px;border-top:1px solid var(--night-line)}
+.day-q{grid-column:1/-1;margin-bottom:clamp(14px,2vw,28px)}
+.day-end .day-q p{margin:0;max-width:none;color:var(--on-night)}
+.day-q strong{display:block;font-size:clamp(1.6rem,3vw,2.9rem);line-height:1.15;letter-spacing:-.022em;font-weight:700;max-width:27ch;text-wrap:balance}
+.day-q span{display:block;margin-top:.9em;font-size:clamp(1.1rem,1.5vw,1.35rem);line-height:1.6;color:var(--on-night-sub);max-width:46ch;text-wrap:pretty}
 .day-end img{border-radius:18px;border:1px solid var(--night-line)}
 .day-end p{color:var(--on-night-sub);margin-top:4px;max-width:56ch}
 .day-end .acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px}
@@ -1383,6 +1387,7 @@ body:has(.hero-ice) .nav:not(.scrolled):not(.on-dark){background:#CFE3EA} /* the
 .said{padding-top:clamp(40px,5vw,80px)!important}
 .said .quote{margin-top:0;max-width:1180px}
 .said .quote strong{font-size:clamp(2.1rem,5vw,5rem)}
+.said-m footer{color:var(--sub)}
 .before-s{border-top:1px solid var(--line)}
 .pairs-s .pair:first-child{padding-top:0}
 .pairs-ice{background:var(--sand)}
@@ -1495,7 +1500,7 @@ body:has(.hero-ice) .nav:not(.scrolled):not(.on-dark){background:#CFE3EA} /* the
   .wait .wi,.wait .dot{transform:none!important}
   /* sizes that follow the width of the window */
   h1,h2,.mess-a,.pair time{font-size:26pt!important}
-  .quote strong{font-size:20pt!important}
+  .quote strong,.day-q strong{font-size:20pt!important}
   .way h3,.idx-r h3,.pair h3,.steps h3,.asks-l h3,.day-step h3{font-size:15pt!important}
   .letter{font-size:14pt!important}
   .bigtel{font-size:34pt;margin-top:10px}
