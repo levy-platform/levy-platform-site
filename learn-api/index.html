@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
 <title>תרגול API · בקשה ↔ תשובה אמיתית</title>
 
 <!-- אותו פונט כמו באתר שלך (Heebo), כדי שזה ירגיש מוכר -->
@@ -14,7 +15,7 @@
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
   :root{
     --bg:#FAFBFC; --surface:#FFFFFF; --section:#F4F8F7;
-    --text:#0F172A; --sub:#64748B; --muted:#94A3B8;
+    --text:#0F172A; --sub:#64748B; --muted:#526079;
     --border:#E2E8F0; --border-soft:#F1F5F9;
     --accent:#0F766E; --accent-hover:#134E4A; --accent-light:#CCFBF1;
     --code-bg:#0F172A; --code-text:#E2E8F0;
@@ -25,6 +26,7 @@
        background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;padding:32px 18px}
   .wrap{max-width:760px;margin:0 auto}
   .mono{font-family:'JetBrains Mono',ui-monospace,monospace;direction:ltr;text-align:left}
+  .mono,code{overflow-wrap:anywhere}
 
   /* ---- כותרת ---- */
   .hero{text-align:center;margin-bottom:28px}
@@ -57,8 +59,9 @@
   /* ---- שורת ה-URL החיה ---- */
   .url-box{margin-top:18px;background:var(--code-bg);border-radius:10px;padding:14px 16px;
            font-size:.92rem;color:var(--code-text);overflow-x:auto;white-space:nowrap}
-  .url-box .label{color:#64748B;font-size:.72rem;display:block;margin-bottom:6px;letter-spacing:.5px;text-transform:uppercase}
-  .u-host{color:#7DD3FC} .u-path{color:#E2E8F0} .u-q{color:#FBBF24} .u-amp{color:#64748B}
+  @media(max-width:40em){.url-box{white-space:normal}} /* בטלפון הכתובת נשברת לשורות, ורואים את כולה */
+  .url-box .label{color:#94A3B8;font-size:.72rem;display:block;margin-bottom:6px;letter-spacing:.5px;text-transform:uppercase}
+  .u-host{color:#7DD3FC} .u-path{color:#E2E8F0} .u-q{color:#FBBF24} .u-amp{color:#94A3B8}
 
   /* ---- תוצאות ---- */
   .results{display:grid;gap:14px}
@@ -78,6 +81,7 @@
 
   /* ---- "מה קרה כאן?" ---- */
   .explain li{list-style:none;padding:12px 0;border-bottom:1px solid var(--border-soft);display:flex;gap:12px}
+  @media(max-width:20em){.explain li{flex-wrap:wrap}}
   .explain li:last-child{border-bottom:none}
   .explain .k{font-weight:600;color:var(--accent);min-width:150px;flex:none}
   .explain code{font-family:'JetBrains Mono',monospace;background:var(--accent-light);
@@ -88,11 +92,14 @@
   .bridge h2{color:#fff} .bridge p{color:#CCFBF1;font-size:.98rem}
   .bridge code{background:rgba(255,255,255,.18);color:#fff;padding:2px 7px;border-radius:5px;font-family:'JetBrains Mono',monospace;font-size:.85rem;direction:ltr;display:inline-block}
   footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:24px}
+  .skip{position:absolute;top:10px;inset-inline-start:10px;z-index:9;background:var(--text);color:#fff;padding:10px 18px;border-radius:10px;transform:translateY(-200%)}
+  .skip:focus{transform:none;color:#fff}
 </style>
 </head>
 
 <body>
-<div class="wrap">
+<a class="skip" href="#main">דילוג לתוכן</a>
+<main class="wrap" id="main">
 
   <div class="hero">
     <span class="badge">תרגול מעשי · API</span>
@@ -119,7 +126,7 @@
     </div>
 
     <!-- שורת ה-URL החיה: כך נראית הכתובת שאליה נשלחת הבקשה -->
-    <div class="url-box">
+    <div class="url-box" tabindex="0" role="region" aria-label="הכתובת שאליה נשלחת הבקשה">
       <span class="label">ה-endpoint שאליו נשלחת הבקשה (method: GET)</span>
       <span id="urlPreview" class="mono"></span>
     </div>
@@ -141,7 +148,7 @@
       </div>
       <div class="panel">
         <div class="ptitle">ה-JSON הגולמי שחזר (response body)</div>
-        <pre class="json" id="raw"><span class="placeholder">—</span></pre>
+        <pre class="json" id="raw" tabindex="0" role="region" aria-label="ה-JSON הגולמי שחזר"><span class="placeholder">—</span></pre>
       </div>
     </div>
   </div>
@@ -171,7 +178,7 @@
 
   <footer>קובץ תרגול עצמאי · בטוח למחיקה · לא חלק מהאתר המופק</footer>
 
-</div>
+</main>
 
 <script>
 /* =======================================================================
