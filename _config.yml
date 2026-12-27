@@ -1,0 +1,17 @@
+# GitHub Pages builds this folder with Jekyll. The list below keeps internal files off the public site
+# (without it, /CLAUDE, /README.md and /deploy.sh are open to everyone). Files that start with _ or . are never published.
+exclude:
+  - CLAUDE.md
+  - README.md
+  - deploy.sh
+  - docs
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor
+  # old pictures that no page uses any more
+  - img/myice-dashboard.jpg
+  - img/myice-log.jpg
+  - img/myice-orders.jpg
+  - img/amirnet-icon.png
+  - img/levyorg-icon.png
