@@ -328,9 +328,10 @@
   });
   share.addEventListener('click', function () {
     var data = { title: document.title, text: X.shareText(S.name.trim()), url: link };
-    if (navigator.share) { navigator.share(data).catch(function () {}); return; }
     var ok = function () { share.textContent = say.textContent = U.copied; setTimeout(function () { share.textContent = U.share; say.textContent = ''; }, 2400); };
-    if (navigator.clipboard) navigator.clipboard.writeText(link).then(ok, function () { prompt(U.copy, link); }); else prompt(U.copy, link);
+    var ask = function () { prompt(U.copy, link); }, copy = function () { if (navigator.clipboard) navigator.clipboard.writeText(link).then(ok, ask); else ask(); };
+    if (navigator.share) navigator.share(data).catch(function (e) { if (!/Abort|State/.test(e.name)) copy(); }); /* closed by the visitor, or already open: nothing to do. Refused by the browser: copy instead */
+    else copy();
   });
   box.addEventListener('change', function (e) {
     var i = e.target;
