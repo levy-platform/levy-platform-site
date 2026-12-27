@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>אפליקציה לחברת הובלות: תעודות, מסלול והודעות | Levy Platform</title>
+<meta name="description" content="אפליקציה למובילים שקוראת תעודות משלוח מצילום, מסדרת מסלול לפי הפקקים, כותבת הודעה ללקוח ומכינה את האקסל. ככה היא עובדת אצל אדם הובלות.">
+<link rel="canonical" href="https://levy-platform.com/hovalot/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Levy Platform">
+<meta property="og:locale" content="he_IL">
+<meta property="og:url" content="https://levy-platform.com/hovalot/">
+<meta property="og:title" content="אפליקציה למוביל שקוראת תעודות ומסדרת את היום">
+<meta property="og:description" content="אפליקציה למובילים שקוראת תעודות משלוח מצילום, מסדרת מסלול לפי הפקקים, כותבת הודעה ללקוח ומכינה את האקסל. ככה היא עובדת אצל אדם הובלות.">
+<meta property="og:image" content="https://levy-platform.com/img/share/hovalot-v1.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="אפליקציה למוביל שקוראת תעודות ומסדרת את היום">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F9F5EC">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/plex-hebrew-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/plex-hebrew-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/styles.css?v=52219da">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://levy-platform.com/#org",
+   "name": "Levy Platform",
+   "url": "https://levy-platform.com/",
+   "logo": "https://levy-platform.com/img/icon-512.png",
+   "description": "סטודיו לפיתוח אפליקציות, אתרים ומערכות ניהול לעסקים",
+   "email": "matan@levy-platform.com",
+   "telephone": "+972546811084",
+   "founder": {
+    "@type": "Person",
+    "name": "מתן לוי"
+   },
+   "areaServed": "IL"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Levy Platform",
+     "item": "https://levy-platform.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "אפליקציה למובילים",
+     "item": "https://levy-platform.com/hovalot/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body class="tp">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></symbol>
+</defs></svg>
+<a class="skip" href="#main">דילוג לתוכן</a>
+
+<nav class="nav" aria-label="ראשי">
+  <div class="nav-in">
+    <a class="brand" href="../" aria-label="Levy Platform, לעמוד הבית">Levy<i>.</i>Platform</a>
+    <div class="nav-links">
+      <a href="../#app">הדגמה</a>
+      <a href="../#story">עבודות</a>
+      <a href="../#build">מה בונים</a>
+      <a href="../#process">איך עובדים</a>
+      <a href="../#faq">שאלות</a>
+    </div>
+    <a class="nav-lang" href="../en/" lang="en" hreflang="en">EN<span class="sr">, English version</span></a>
+    <a class="nav-cta" href="https://wa.me/972546811084?text=%D7%94%D7%99%D7%99%20%D7%9E%D7%AA%D7%9F%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%A2%D7%9E%D7%95%D7%93%20%D7%A2%D7%9C%20%D7%94%D7%90%D7%A4%D7%9C%D7%99%D7%A7%D7%A6%D7%99%D7%94%20%D7%9C%D7%9E%D7%95%D7%91%D7%99%D7%9C%D7%99%D7%9D.%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%99%D7%97%D7%AA%20%D7%94%D7%99%D7%9B%D7%A8%D7%95%D7%AA." target="_blank" rel="noopener" aria-label="וואטסאפ למתן, נפתח בחלון חדש"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span>וואטסאפ</span></a>
+    <button class="burger" type="button" aria-label="תפריט" aria-haspopup="dialog"></button>
+  </div>
+</nav>
+<dialog class="menu dark" aria-label="תפריט">
+  <div class="menu-top"><span class="brand">Levy<i>.</i>Platform</span><button class="menu-x" type="button" aria-label="סגירת התפריט"></button></div>
+  <ul>
+    <li style="--i:0"><a href="../#app">הדגמה</a></li>
+    <li style="--i:1"><a href="../#story">עבודות</a></li>
+    <li style="--i:2"><a href="../#build">מה בונים</a></li>
+    <li style="--i:3"><a href="../#process">איך עובדים</a></li>
+    <li style="--i:4"><a href="../#faq">שאלות</a></li>
+  </ul>
+  <div class="menu-foot">
+    <div class="menu-pages"><a href="../hovalot/">אפליקציה למובילים</a><a href="../myice/">הזמנות ומלאי למפיצים</a><a href="../system/">מערכת ניהול לעסק</a><a href="../en/" lang="en" hreflang="en">English</a></div>
+    <a class="btn btn-gold" href="https://wa.me/972546811084?text=%D7%94%D7%99%D7%99%20%D7%9E%D7%AA%D7%9F%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%A2%D7%9E%D7%95%D7%93%20%D7%A2%D7%9C%20%D7%94%D7%90%D7%A4%D7%9C%D7%99%D7%A7%D7%A6%D7%99%D7%94%20%D7%9C%D7%9E%D7%95%D7%91%D7%99%D7%9C%D7%99%D7%9D.%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%99%D7%97%D7%AA%20%D7%94%D7%99%D7%9B%D7%A8%D7%95%D7%AA." target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>כתבו למתן בוואטסאפ<span class="sr"> (נפתח בחלון חדש)</span></a>
+    <a class="btn btn-line ltr" href="tel:+972546811084">054-681-1084</a>
+  </div>
+</dialog>
+<main id="main">
+<header class="hero">
+  <nav class="crumbs wrap" aria-label="המיקום באתר"><a href="../">Levy Platform</a><span aria-current="page">אפליקציה למובילים</span></nav>
+  <div class="wrap hero-grid">
+    <div class="hero-a">
+      <h1><span class="ln" style="--i:0"><span>אפליקציה למוביל</span></span> <span class="ln" style="--i:1"><span><em>שקוראת תעודות</em></span></span> <span class="ln" style="--i:2"><span>ומסדרת את היום<i class="dot">.</i></span></span></h1>
+      <p class="lead">מצלמים את התעודות. האפליקציה ממלאת את הפרטים, מסדרת את המסלול לפי הפקקים, כותבת את ההודעה ללקוח ומכינה את האקסל. בנינו אותה לאדם הובלות, ולכם נבנה אחת לפי העבודה שלכם.</p>
+      <div class="hero-actions">
+        <a class="btn btn-ink" href="https://wa.me/972546811084?text=%D7%94%D7%99%D7%99%20%D7%9E%D7%AA%D7%9F%2C%20%D7%99%D7%A9%20%D7%9C%D7%99%20%D7%A2%D7%A1%D7%A7%20%D7%9C%D7%94%D7%95%D7%91%D7%9C%D7%95%D7%AA%20%D7%95%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%90%D7%A4%D7%9C%D7%99%D7%A7%D7%A6%D7%99%D7%94%20%D7%A9%D7%9C%20%D7%90%D7%93%D7%9D%20%D7%94%D7%95%D7%91%D7%9C%D7%95%D7%AA.%20%D7%90%D7%A4%D7%A9%D7%A8%20%D7%9C%D7%93%D7%91%D7%A8%3F" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>כתבו למתן בוואטסאפ<span class="sr"> (נפתח בחלון חדש)</span></a>
+        <a class="btn btn-line" href="#try">לראות איך זה ייראה אצלכם</a>
+      </div>
+    </div>
+
+    <div class="hero-v">
+      <div class="hv">
+        <div class="iphone">
+          <div class="ip-screen">
+            <img class="film-still" src="../img/adam-hovalot.jpg" width="590" height="1282" alt="" fetchpriority="high">
+            <video data-film src="../img/adam-hovalot.mp4" poster="../img/adam-hovalot.jpg" width="590" height="1282" preload="none" muted loop playsinline controls aria-label="הקלטת מסך של האפליקציה: יומן היום, חמש עצירות על המפה, לחיצה על סידור המסלול, והמסלול המסודר עם שעת הגעה לכל עצירה"></video>
+          </div>
+        </div>
+        <div class="cap">
+          <p class="cap-who">האפליקציה עצמה, בהקלטת מסך</p>
+          <ol class="cap-steps" aria-hidden="true"><li class="show" data-at="0">היומן של היום</li><li data-at="2.5">חמש עצירות, עוד בלי סדר</li><li data-at="7.6">לחיצה אחת, ויש הצעה למסלול</li><li data-at="10.4">המסלול מסודר, עם שעה לכל עצירה</li></ol>
+          <button class="film-btn" type="button" data-play="הפעלת הסרטון" data-pause="השהיית הסרטון" hidden><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-b">
+      <p class="hero-note">שיחת היכרות של 20 דקות, בלי עלות. עונים גם בערב: <a class="ltr" href="tel:+972546811084">054-681-1084</a></p>
+    </div>
+  </div>
+</header>
+
+<section class="before-s" aria-labelledby="before-h">
+  <div class="wrap before">
+    <h2 id="before-h" data-split>ככה נראה הערב שלכם?</h2>
+    <div><p>ערימת תעודות על המושב. כתובות מפוזרות בוואטסאפ. טלפון לכל לקוח כדי לתאם שעה. ואקסל שמחכה בבית.</p><p>כל אחד מאלה לוקח כמה דקות. ביחד הם עוד יום עבודה קטן, אחרי שיום העבודה כבר נגמר.</p></div>
+  </div>
+</section>
+
+<section class="dark pairs-s" aria-labelledby="daily-h">
+  <div class="wrap">
+    <div class="head"><h2 id="daily-h" data-split>ככה נראה יום עם האפליקציה<i class="dot">.</i></h2></div>
+    <ol class="pairs">
+      <li class="pair">
+        <div class="day-crop" style="--y:125;--h:323" aria-hidden="true" data-nosnippet><div class="ip-in">
+          <div class="app scr">
+          <div class="a-status"><span>16:20</span><i class="a-batt"></i></div>
+          <div class="a-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg><div><div class="a-facts">תעודה 4471 · ליום 24.12 · 1 מתוך 5</div><div class="a-title">בדיקת שדות</div></div></div>
+          <div class="a-paperbox"><div class="a-paper"><b>תעודת משלוח 4471</b><span>לכבוד: נועה ברקת</span><span>טלפון: 050-555-0142</span><u>ביאליק 30 רמה״ש</u><span>ארון 3 דלתות · 1</span><span>שידה · 2</span></div><i class="a-scan"></i></div>
+          <div class="a-sec">דבר אחד לבדיקה מול התעודה</div>
+          <div class="a-field ask"><small>כתובת</small><b>ביאליק 30, רמת השרון</b><em>כתובת בכתב יד</em></div>
+          <div class="a-sec">שאר הפרטים</div>
+          <div class="a-field f1"><small>שם לקוח</small><b>נועה ברקת</b></div>
+          <div class="a-field f2"><small>טלפון ראשי</small><b class="ltr">050-555-0142</b></div>
+          <div class="a-field f3"><small>סכום «התקבל»</small><b>₪ 800</b></div>
+          <div class="a-foot end"><span class="a-btn2">דלג לתעודה הבאה</span><span class="a-btn">אשר ועבור לבאה</span></div>
+          </div>
+        </div></div>
+        <div>
+          <p class="day-when"><time>16:20</time><span>יום רביעי</span></p>
+          <h3>מצלמים את התעודות, אחת אחרי השנייה</h3>
+          <p>סוכן בינה מלאכותית (AI) קורא שם, כתובת, טלפון וסכום, גם בכתב יד. מה שהוא לא בטוח בו מסומן, ואתם רואים מיד מה לבדוק מול הצילום.</p>
+        </div>
+      </li>
+      <li class="pair">
+        <div class="day-crop" style="--y:50;--h:690" aria-hidden="true" data-nosnippet><div class="ip-in">
+          <div class="app scr">
+          <svg class="a-map" viewBox="0 0 390 420" preserveAspectRatio="xMidYMin slice">
+          <rect width="390" height="420" fill="#EEF1F4"/>
+          <path d="M0 0h74L48 120 22 250 0 340z" fill="#CFE0FA"/>
+          <path d="M300 20q50-14 70 16t-20 44-60-8 10-52zM176 268q40-10 56 16t-16 40-52-14 12-42zM318 250q34 0 42 28t-26 34-38-26 22-36z" fill="#D5ECD7"/>
+          <g fill="none" stroke="#fff" stroke-width="5"><path d="M40 60 390 96M20 330 390 300M150 0 120 420M250 0l14 420M80 180l310 40M60 250l200 170M340 0l-20 420"/></g>
+          <g fill="none" stroke="#fff" stroke-width="10"><path d="M96 0 70 160 40 420M96 60l110 60 184 26M60 262l120 20 210-14"/></g>
+          <g class="a-city"><text x="66" y="140">הרצליה</text><text x="196" y="72">רעננה</text><text x="322" y="156">כפר סבא</text><text x="286" y="216">הוד השרון</text><text x="164" y="248">רמת השרון</text></g>
+          <path class="a-rest" d="M131 218 L136 190 L142 152 L158 146 L162 100 L212 96 L222 116 L292 120 L266 134 L257 186" />
+          <path class="a-leg" d="M77 303 L98 268 L131 218"/>
+          <circle cx="77" cy="303" r="12" fill="#17B26A" stroke="#fff" stroke-width="2.5"/>
+          <g class="a-pin on"><circle cx="131" cy="218" r="13"/><text x="131" y="223">1</text></g><g class="a-pin"><circle cx="142" cy="152" r="13"/><text x="142" y="157">2</text></g><g class="a-pin"><circle cx="212" cy="96" r="13"/><text x="212" y="101">3</text></g><g class="a-pin"><circle cx="292" cy="120" r="13"/><text x="292" y="125">4</text></g><g class="a-pin"><circle cx="257" cy="186" r="13"/><text x="257" y="191">5</text></g>
+</svg>
+          <div class="a-status"><span>16:32</span><i class="a-batt"></i></div>
+          <span class="a-fab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>
+          <div class="a-sheet a-order">
+          <div class="a-title">סידור המסלול</div>
+          <div class="a-lead">סיום 12:10 במקום 12:43, 33 דקות מוקדם יותר</div>
+          <div class="a-facts">2 עצירות זזו</div>
+          <div class="a-ord"><b>1</b><span>נועה ברקת</span><i>08:45</i></div><div class="a-ord"><b>2</b><span>אורי לביא</span><i>09:25</i></div><div class="a-ord mv"><b>3</b><span>סטודיו גפן</span><em>זזה</em><i>10:12</i></div><div class="a-ord mv"><b>4</b><span>משפחת שקד</span><em>זזה</em><i>10:58</i></div><div class="a-ord"><b>5</b><span>דנה ארז</span><i>11:40</i></div>
+          <div class="a-foot end"><span class="a-btn2">בטל</span><span class="a-btn">אשר</span></div>
+          </div>
+          </div>
+        </div></div>
+        <div>
+          <p class="day-when"><time>16:32</time><span>יום רביעי</span></p>
+          <h3>מסדרים את המסלול בלחיצה</h3>
+          <p>האפליקציה מציעה סדר עצירות לפי הפקקים, ומראה מה זז ומתי תסיימו. שום דבר לא משתנה עד שאתם מאשרים.</p>
+        </div>
+      </li>
+      <li class="pair">
+        <div class="day-crop" style="--y:125;--h:322" aria-hidden="true" data-nosnippet><div class="ip-in">
+          <div class="app scr">
+          <div class="a-status"><span>19:00</span><i class="a-batt"></i></div>
+          <div class="a-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg><div><div class="a-facts">יום חמישי · 24.12</div><div class="a-title">הודעת ערב</div></div></div>
+          <div class="a-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.3 7-11.5A7 7 0 0 0 5 9.5C5 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.3"/></svg><div><b>נועה ברקת</b><small>ביאליק 30, רמת השרון</small></div><em>1 מתוך 5</em></div>
+          <div class="a-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 5.2 2 2 0 0 1 4.1 3h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 10.9a16 16 0 0 0 5 5l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><div><b class="ltr">050-555-0142</b></div><span class="a-link">ערוך טלפון</span></div>
+          <div class="a-chip">08:45–10:45</div>
+          <div class="a-draft"><small>טיוטת הודעה (ניתן לערוך)</small>ערב טוב, זה המובילים. נגיע מחר בין <mark>08:45 ל-10:45</mark>. הכתובת היא <mark>ביאליק 30, רמת השרון</mark>. באיזו קומה ודירה, ויש קוד כניסה?</div>
+          <div class="a-foot end"><span class="a-btn">אשר ופתח ב-WhatsApp</span></div>
+          </div>
+        </div></div>
+        <div>
+          <p class="day-when"><time>19:00</time><span>יום רביעי</span></p>
+          <h3>הלקוח יודע מתי אתם מגיעים</h3>
+          <p>לכל לקוח מחכה הודעה מוכנה: שעת ההגעה, הכתובת, ושאלה על הקומה ועל קוד הכניסה. קוראים, מתקנים אם צריך, ושולחים בוואטסאפ.</p>
+        </div>
+      </li>
+      <li class="pair">
+        <div class="day-crop" style="--y:50;--h:452" aria-hidden="true" data-nosnippet><div class="ip-in">
+          <div class="app scr">
+          <div class="a-status"><span>12:15</span><i class="a-batt"></i></div>
+          <div class="a-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><div><div class="a-facts">5 עצירות</div><div class="a-title">יום חמישי · 24.12</div></div><span class="a-pill">סגור</span></div>
+          <div class="a-sum"><small>התקבל היום</small><strong>₪ 2,150</strong><small>ביט ₪ 1,400 · העברה ₪ 750</small></div>
+          <div class="a-row"><div><b>חברות, סוף חודש</b></div><span class="a-later">₪ 1,900</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14 6-6 6 6 6"/></svg></div>
+          <div class="a-row xl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M3 15h18M10 9.5V20"/></svg><div><b>3 קובצי אקסל · דצמבר 2026</b><small>תזרים, פירוט, לקוחות</small></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14 6-6 6 6 6"/></svg></div>
+          <div class="a-sec">עצירות</div>
+          <div class="a-stops"><div class="a-stop"><span class="a-rail"><b>01</b>08:52</span><div><b>נועה ברקת</b><small>ביט</small></div><span class="a-amt">₪ 800</span></div><div class="a-stop"><span class="a-rail"><b>02</b>09:31</span><div><b>אורי לביא</b><small>העברה</small></div><span class="a-amt">₪ 750</span></div><div class="a-stop"><span class="a-rail"><b>03</b>10:20</span><div><b>סטודיו גפן</b><small>רהיטי גפן · סוף חודש</small></div><span class="a-amt later">₪ 1,100</span></div><div class="a-stop"><span class="a-rail"><b>04</b>11:02</span><div><b>משפחת שקד</b><small>ביט</small></div><span class="a-amt">₪ 600</span></div><div class="a-stop"><span class="a-rail"><b>05</b>11:47</span><div><b>דנה ארז</b><small>רהיטי גפן · סוף חודש</small></div><span class="a-amt later">₪ 800</span></div></div>
+          <div class="a-foot"><span class="a-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.5M8.2 13.2l7.6 4.5"/></svg>שתף אקסל</span></div>
+          <div class="a-nav"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>יומן</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-7l-5-5V4M12 14l5-5V4M4 7l3-3 3 3M14 7l3-3 3 3"/></svg>מסלול</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>פתוחות</span><span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4h8l1 2h6v9h-7l-1-2H5"/></svg>סיום</span></div>
+          </div>
+        </div></div>
+        <div>
+          <p class="day-when"><time>12:15</time><span>יום חמישי</span></p>
+          <h3>סוגרים את היום לפני שמגיעים הביתה</h3>
+          <p>רואים מה התקבל בביט ובהעברה, ומה החברות ישלמו בסוף החודש. שלושה קובצי אקסל מתמלאים לבד: תזרים, פירוט ולקוחות.</p>
+        </div>
+      </li>
+    </ol>
+    <p class="lead">באפליקציה יש גם יומן לכל יום, מפה עם הפקקים של עכשיו, הוספת עצירה בהקלדה, בסריקה או מקובץ, וכפתורי חיוג והודעה ליד כל לקוח.</p>
+  </div>
+</section>
+
+<section class="yours" aria-labelledby="yours-h">
+  <div class="wrap">
+    <div class="head"><h2 id="yours-h" data-split>אצלכם זה יכול להיראות אחרת<i class="dot">.</i></h2><p class="lead">האפליקציה הזאת נבנתה לפי יום העבודה של אדם הובלות. את שלכם נבנה לפי איך שאתם עובדים. כמה דברים שאפשר להוסיף:</p></div>
+    <div class="plus plus-0"><ul><li>עבודה עם כמה רכבים וצוותים</li><li>הצעת מחיר לפי קומה ומרחק</li><li>חתימת לקוח על המסך</li><li>תמונות לפני ואחרי</li><li>חשבונית בסוף כל הובלה</li><li>תזכורת תשלום לחברות</li></ul></div>
+  </div>
+</section>
+
+<!-- ההדגמה, נעולה על סוג עסק אחד. הטקסטים ב-js/app-demo.he.js -->
+<section class="try" id="app" data-demo="move" data-lock aria-labelledby="app-h">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="app-h" data-split>נסו אותה עם השם שלכם<i class="dot">.</i></h2>
+      <p class="lead">כתבו איך קוראים לעסק, לחצו על הכפתור בטלפון, וראו את המסלול מסתדר.</p>
+    </div>
+    <div class="try-grid">
+      <div class="try-pick" id="try"><ul class="types"><li data-type="move"><h3>הובלות ושליחים</h3><p>קריאת תעודות מצילום, מסלול לפי הפקקים והודעה ללקוח עם שעת ההגעה.</p></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="about" aria-labelledby="who-h">
+  <div class="wrap">
+    <h2 id="who-h" data-split>מי בונה את זה<i class="dot">.</i></h2>
+    <div class="about-grid">
+      <div class="letter">
+        <p>אני מתן, ואני כותב את הקוד של כל מערכת שיוצאת מכאן. כשתתקשרו, אני זה שיענה.</p>
+        <p class="sign"><b>מתן לוי</b><span>מקים Levy Platform</span></p>
+      </div>
+      <ul class="facts">
+        <li><b>המחיר נסגר לפני שמתחילים</b><span>הוא כתוב במסמך מסודר, ולא משתנה בדרך.</span></li>
+        <li><b>רואים גרסה כל שבוע או שבועיים</b><span>מנסים, מעירים, ורואים מיד אם משהו נתקע.</span></li>
+        <li><b>הקוד שלכם</b><span>אם תרצו לעבור לספק אחר, הכול עובר אליכם מסודר.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq" aria-labelledby="faq-h">
+  <div class="wrap faq-grid">
+    <div class="faq-side">
+      <h2 id="faq-h" data-split>שאלות על האפליקציה<i class="dot">.</i></h2>
+      <a class="more" href="../#build">מה עוד בונים, וכמה זמן זה לוקח</a>
+    </div>
+    <div>
+      <details>
+        <summary>יש לנו משאית אחת. זה לא גדול עלינו?<span class="pm" aria-hidden="true"></span></summary>
+        <div class="ans"><p>תלוי מה גוזל לכם את הערב. אם חסר רק ניווט עם כמה עצירות, אפליקציית ניווט רגילה מספיקה.</p><p>אם אלה תעודות, הודעות ואקסל, אפשר להתחיל מחלק אחד, למשל קריאת התעודות, ולהוסיף אחר כך.</p></div>
+      </details>
+      <details>
+        <summary>אנחנו לא חזקים בטכנולוגיה. זה לא יסתבך?<span class="pm" aria-hidden="true"></span></summary>
+        <div class="ans"><p>ביום רגיל רק מצלמים, בודקים ומאשרים. בזמן הבנייה מקבלים כל שבוע או שבועיים גרסה לנסות ואומרים מה לא נוח, ולפני ההשקה מדריכים אתכם.</p></div>
+      </details>
+      <details>
+        <summary>יש אפליקציות מוכנות למובילים. למה לבנות אחת?<span class="pm" aria-hidden="true"></span></summary>
+        <div class="ans"><p>אם אפליקציה מוכנה עושה את מה שאתם צריכים, קחו אותה. זה מהיר וזול יותר.</p><p>כדאי לבנות כשהיא לא קוראת את התעודות שלכם, לא ממלאת את האקסל שלכם, ובערב אתם עדיין מקלידים הכול. <a href="../system/">איך יודעים מה מתאים לכם</a></p></div>
+      </details>
+      <details>
+        <summary>זה עובד גם באנדרואיד וגם באייפון?<span class="pm" aria-hidden="true"></span></summary>
+        <div class="ans"><p>כן. האפליקציה של אדם הובלות בנויה לשניהם.</p></div>
+      </details>
+      <details>
+        <summary>ואם התעודה כתובה ביד?<span class="pm" aria-hidden="true"></span></summary>
+        <div class="ans"><p>הסוכן קורא גם כתב יד. כשהוא לא בטוח הוא מסמן את השדה, ואתם מאשרים או מתקנים מול הצילום. שום תעודה לא נכנסת ליומן בלי שאישרתם אותה.</p></div>
+      </details>
+      <details>
+        <summary>צריך לוותר על האקסל?<span class="pm" aria-hidden="true"></span></summary>
+        <div class="ans"><p>לא. הקבצים נשארים, רק שהאפליקציה ממלאת אותם. אם אתם רגילים לקובץ מסוים, או שרואה החשבון שלכם מבקש מבנה מסוים, בונים לפיו.</p></div>
+      </details>
+      <details>
+        <summary>כמה זמן לוקח לבנות אפליקציה כזאת, וכמה זה עולה?<span class="pm" aria-hidden="true"></span></summary>
+        <div class="ans"><p>תלוי מה נכנס לגרסה הראשונה. אפליקציה ולוח ניהול לוקחים בדרך כלל 3 עד 6 שבועות. עם אתר, חשבוניות וסליקה, 6 עד 10 שבועות.</p><p>המחיר תלוי במספר המסכים, בסוגי המשתמשים, בתוכנות שמתחברים אליהן ובכמות הנתונים שצריך להעביר. סוגרים אותו באפיון, מסמך מסודר שכותבים לפני שמתחילים לבנות.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="contact dark" id="contact" aria-labelledby="contact-h">
+  <div class="wrap">
+    <h2 id="contact-h" data-split data-biz="בואו נדבר על %s">בואו נדבר על ההובלות שלכם<i class="dot">.</i></h2>
+    <p class="lead">20 דקות בטלפון או בוואטסאפ, בלי עלות. ספרו איך נראה אצלכם יום עבודה, ונגיד מה כדאי לבנות קודם.</p>
+    <div class="acts">
+      <a class="btn btn-gold" href="https://wa.me/972546811084?text=%D7%94%D7%99%D7%99%20%D7%9E%D7%AA%D7%9F%2C%20%D7%99%D7%A9%20%D7%9C%D7%99%20%D7%A2%D7%A1%D7%A7%20%D7%9C%D7%94%D7%95%D7%91%D7%9C%D7%95%D7%AA%20%D7%95%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%90%D7%A4%D7%9C%D7%99%D7%A7%D7%A6%D7%99%D7%94%20%D7%A9%D7%9C%20%D7%90%D7%93%D7%9D%20%D7%94%D7%95%D7%91%D7%9C%D7%95%D7%AA.%20%D7%90%D7%A4%D7%A9%D7%A8%20%D7%9C%D7%93%D7%91%D7%A8%3F" target="_blank" rel="noopener" data-biz-go><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>כתבו למתן בוואטסאפ<span class="sr"> (נפתח בחלון חדש)</span></a>
+      <a class="mail" href="mailto:matan@levy-platform.com">matan@levy-platform.com</a>
+    </div>
+    <a class="bigtel" href="tel:+972546811084" aria-label="להתקשר למתן: 054-681-1084">054-681-1084</a>
+  </div>
+</section>
+</main>
+
+<footer class="foot dark">
+  <div class="wrap foot-in">
+    <div>
+      <a class="brand" href="../" aria-label="Levy Platform, לעמוד הבית">Levy<i>.</i>Platform</a>
+      <p>סטודיו לפיתוח אפליקציות, אתרים ומערכות ניהול לעסקים.</p>
+    </div>
+    <ul><li><a href="../#app">הדגמה</a></li><li><a href="../#story">עבודות</a></li><li><a href="../#build">מה בונים</a></li><li><a href="../#process">איך עובדים</a></li><li><a href="../#faq">שאלות</a></li></ul>
+    <ul><li><a href="../hovalot/">אפליקציה למובילים</a></li><li><a href="../myice/">הזמנות ומלאי למפיצים</a></li><li><a href="../system/">מערכת ניהול לעסק</a></li></ul>
+    <ul><li><a href="../en/" lang="en" hreflang="en">English</a></li><li><a href="../accessibility/">הצהרת נגישות</a></li><li><a href="../privacy/">מדיניות פרטיות</a></li></ul>
+    <p class="foot-c"><span class="ltr">© 2026 Levy Platform</span></p>
+  </div>
+</footer>
+<script src="../js/main.js?v=52219da" defer></script>
+<script src="../js/app-demo.he.js?v=52219da" defer></script>
+<script src="../js/app-demo.js?v=52219da" defer></script>
+</body>
+</html>

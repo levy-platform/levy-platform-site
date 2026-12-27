@@ -13,3 +13,9 @@ _firebase/.firebase/
 # not part of the public site
 supabase/
 docs/
+
+# private or heavy files: they must never reach the public repository
+.env*
+node_modules/
+*.zip
+CLAUDE.local.md
