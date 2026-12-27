@@ -202,6 +202,7 @@
   }
   function paint() {
     var t = X.types[S.type], v = view();
+    m.classList.remove('swap'); /* the entrance belongs to a new type of business only. Left on, it would play again at every tap */
     body.innerHTML = SCREEN[S.type](t, app());
     go.textContent = t.go(v, X.money);
     go.disabled = (t.items || t.tiles) ? !v.count : false;
@@ -315,7 +316,7 @@
     $('.try-desc').textContent = labels[k].d;
     $('.m-sub').textContent = X.types[k].sub; nameIn.placeholder = X.types[k].ph;
     names(); accent(); paint(); kpi(false); message();
-    if (!quiet && !reduce) { m.classList.remove('swap'); void m.offsetWidth; m.classList.add('swap'); }
+    if (!quiet && !reduce) { void m.offsetWidth; m.classList.add('swap'); }
   }
 
   /* ---------- events ---------- */
