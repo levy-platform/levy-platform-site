@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מדיניות פרטיות | Levy Platform</title>
+<meta name="description" content="מדיניות הפרטיות של האפליקציות והמערכות שמפתחת Levy Platform עבור לקוחותיה העסקיים: MyIce, IceAge ומערכות דומות.">
+<link rel="canonical" href="https://levy-platform.com/privacy/">
+<meta name="theme-color" content="#F9F5EC">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<!-- עמוד עצמאי (כמו learn-api): CSS משלו, כדי שלא יהיה תלוי בשינויים בעמוד הראשי -->
+<style>
+  @font-face{font-family:'Plex';font-weight:400;font-display:swap;src:url(../fonts/plex-hebrew-400.woff2)format('woff2');unicode-range:U+590-5FF,U+20AA,U+FB1D-FB4F}
+  @font-face{font-family:'Plex';font-weight:400;font-display:swap;src:url(../fonts/plex-latin-400.woff2)format('woff2');unicode-range:U+0-2FF,U+2000-20A9,U+20AB-22FF}
+  @font-face{font-family:'Plex';font-weight:500;font-display:swap;src:url(../fonts/plex-hebrew-500.woff2)format('woff2');unicode-range:U+590-5FF,U+20AA,U+FB1D-FB4F}
+  @font-face{font-family:'Plex';font-weight:500;font-display:swap;src:url(../fonts/plex-latin-500.woff2)format('woff2');unicode-range:U+0-2FF,U+2000-20A9,U+20AB-22FF}
+  @font-face{font-family:'Plex';font-weight:700;font-display:swap;src:url(../fonts/plex-hebrew-700.woff2)format('woff2');unicode-range:U+590-5FF,U+20AA,U+FB1D-FB4F}
+  @font-face{font-family:'Plex';font-weight:700;font-display:swap;src:url(../fonts/plex-latin-700.woff2)format('woff2');unicode-range:U+0-2FF,U+2000-20A9,U+20AB-22FF}
+  :root{--bg:#F9F5EC;--card:#FFFDF9;--ink:#12100D;--sub:#5F584D;--faint:#5F584D;--line:#E3DAC8;--bronze:#A67C37;--bronze-dark:#7A5A24;--bronze-soft:#F3EAD7;--disp:'Plex',-apple-system,Arial,sans-serif;--body:'Plex',-apple-system,Arial,sans-serif}
+  :focus-visible{outline:3px solid var(--bronze);outline-offset:3px;border-radius:4px}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.75;font-size:1.0625rem}
+  nav{border-bottom:1px solid var(--line);background:var(--bg)}
+  .nav-in{max-width:880px;margin:0 auto;padding:18px 20px;display:flex;justify-content:space-between;align-items:center}
+  .brand{font-family:var(--disp);font-weight:700;font-size:1.3125rem;letter-spacing:-.03em;direction:ltr;padding:6px 0;text-decoration:none;color:var(--ink)}
+  .brand i{color:var(--bronze);font-style:normal}
+  .nav-in a.back{color:var(--sub);font-size:1rem;padding:8px 0}
+  main{max-width:880px;margin:0 auto;padding:48px 20px 80px}
+  .eyebrow{color:var(--bronze-dark);font-weight:500;font-size:0.875rem;letter-spacing:.06em;margin-bottom:10px}
+  h1{font-family:var(--disp);font-weight:700;letter-spacing:-.03em;font-size:clamp(2rem,5.4vw,3.25rem);line-height:1.08;text-wrap:balance;margin:0 0 14px}
+  .meta{color:var(--faint);font-size:0.9375rem;margin-bottom:36px}
+  h2{font-family:var(--disp);font-weight:700;font-size:1.5rem;margin:40px 0 10px;scroll-margin-top:20px}
+  p,li{color:#2A2621}
+  ul{padding-inline-start:22px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin:18px 0}
+  .apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:18px 0 8px}
+  .app{background:var(--bronze-soft);border-radius:14px;padding:14px 16px}
+  .app b{display:block;font-size:1.125rem}
+  .app span{color:var(--sub);font-size:0.9375rem}
+  .mono{direction:ltr;unicode-bidi:isolate;font-family:ui-monospace,Menlo,monospace;font-size:.92em;background:#F1ECE2;padding:0 6px;border-radius:6px;display:inline-block;max-width:100%} /* an address moves to the next line whole */
+  table{width:100%;border-collapse:collapse;font-size:0.9688rem;margin:12px 0}
+  th,td{text-align:right;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--sub);font-weight:500}
+  a{color:var(--bronze-dark)}
+  a:hover{color:var(--ink)}
+  footer{border-top:1px solid var(--line);color:var(--sub);font-size:0.9375rem}
+  footer a{color:inherit;padding:6px 0}
+  .own{margin-top:56px;padding-top:8px;border-top:1px solid var(--line)}
+  .foot{max-width:880px;margin:0 auto;padding:22px 20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  h1,h2,.mono{overflow-wrap:anywhere}
+  /* בטלפון כל שורה בטבלה הופכת לבלוק: סוג המידע, הדוגמאות, ולמה */
+  @media(max-width:40em){
+    table,tbody,tr,td{display:block}
+    tr:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+    tr{padding:14px 0;border-bottom:1px solid var(--line)}
+    tr:last-child{border-bottom:0;padding-bottom:0}
+    td{border:0;padding:0}
+    td:first-child{font-weight:500}
+    td:last-child{color:var(--sub)}
+    td:last-child::before{content:"למה: "}
+  }
+  .skip{position:absolute;top:10px;inset-inline-start:10px;z-index:9;background:var(--ink);color:#fff;padding:10px 18px;border-radius:10px;transform:translateY(-200%)}
+  .skip:focus{transform:none;color:#fff}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+
+<nav>
+  <div class="nav-in">
+    <a class="brand" href="/">Levy<i>.</i>Platform</a>
+    <a class="back" href="/">חזרה לאתר</a>
+  </div>
+</nav>
+
+<main id="main">
+  <div class="eyebrow">מדיניות פרטיות</div>
+  <h1>איך האפליקציות שלנו מטפלות במידע שלך</h1>
+  <div class="meta">עדכון אחרון: 28 בדצמבר 2026 · חל על כל האפליקציות והמערכות המפורטות למטה</div>
+
+  <p>‏Levy Platform (להלן "אנחנו") מפתחת מערכות ניהול ואפליקציות לעסקים. האפליקציות המפורטות כאן הן <strong>כלי עבודה</strong> של העסק שעבורו נבנו (להלן "העסק"): הן מיועדות לעובדי העסק, לבעלי תפקיד בו וללקוחות שלו. הכניסה אליהן מחייבת חשבון שנפתח על ידי מנהל המערכת של העסק, ואין בהן הרשמה עצמית או שימוש ציבורי. מסמך זה מסביר איזה מידע נאסף, למה, איפה הוא נשמר, ומה הזכויות שלך.</p>
+
+  <div class="apps">
+    <div class="app"><b>MyIce</b><span>ניהול מלאי והזמנות קרח · iOS ו-Android</span></div>
+    <div class="app"><b>IceAge</b><span>מערכת ממוחשבת לניהול מלאי חכם · iOS ו-Android</span></div>
+  </div>
+
+  <h2>מי אחראי על המידע</h2>
+  <p>העסק שמפעיל את המערכת הוא בעל השליטה במידע העסקי שנשמר בה: לקוחותיו, הזמנותיו, המלאי והעובדים שלו. ‏Levy Platform מפתחת ומתחזקת את המערכת ומעבדת את המידע עבור העסק בלבד, לפי הוראותיו. שאלה על מידע ספציפי שנשמר במערכת של עסק מסוים תופנה קודם לאותו עסק (למנהל המערכת שלו); אנחנו נסייע בכל פנייה.</p>
+
+  <h2>איזה מידע נאסף</h2>
+  <div class="card">
+    <table role="table">
+      <tr role="row"><th role="columnheader">סוג מידע</th><th role="columnheader">דוגמאות</th><th role="columnheader">למה</th></tr>
+      <tr role="row"><td role="cell">פרטי חשבון של משתמש המערכת</td><td role="cell">שם, כתובת אימייל, טלפון, סוג המשתמש (מנהל / סוכן / נהג / לקוח)</td><td role="cell">התחברות, הרשאות, ותיעוד מי ביצע איזו פעולה</td></tr>
+      <tr role="row"><td role="cell">מידע עסקי שהעסק או לקוחותיו מזינים</td><td role="cell">לקוחות של העסק, פרטי הקשר והכתובת שלהם, הזמנות, מלאי, מסלולי חלוקה, תשלומים</td><td role="cell">ניהול ההזמנות, המלאי, החלוקה והתשלומים של העסק</td></tr>
+      <tr role="row"><td role="cell">מזהה מכשיר להתראות</td><td role="cell">טוקן התראות (FCM / APNs) של המכשיר</td><td role="cell">שליחת התראות על הזמנות, עדכונים והודעות מהעסק</td></tr>
+      <tr role="row"><td role="cell">נתוני תקלות וביצועים</td><td role="cell">דיווחי קריסה, שגיאות, דגם מכשיר, גרסת מערכת הפעלה, גרסת האפליקציה</td><td role="cell">איתור ותיקון תקלות</td></tr>
+    </table>
+  </div>
+  <p><strong>מה לא נאסף:</strong> האפליקציות לא קוראות את מיקום המכשיר (ניווט ללקוח נפתח באפליקציית ניווט חיצונית, לפי הבחירה של מי שנוהג), לא ניגשות לאנשי הקשר, לתמונות או למיקרופון, לא מכילות פרסומות, ולא עוקבות אחריך באפליקציות או באתרים אחרים. לא נעשה שימוש במזהה הפרסום של המכשיר.</p>
+  <p><strong>האם לקוח של העסק חייב למסור את הפרטים?</strong> החוק לא מחייב אותו, והמסירה תלויה ברצונו ובהסכמתו. אבל בלי פרטי חשבון לא ניתן להיכנס לאפליקציה, ובלי פרטי ההזמנה העסק לא יוכל לטפל בה.</p>
+
+  <h2>איפה המידע נשמר ומי מקבל גישה</h2>
+  <ul>
+    <li>המידע נשמר בשירותי הענן של Google (‏Firebase: אימות, מסד נתונים ואחסון) בשרתים מאובטחים, ומוצפן בהעברה ובמנוחה. <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">מדיניות הפרטיות של Firebase</a>.</li>
+    <li>דיווחי תקלות מעובדים בשירות Sentry, ללא תוכן עסקי — רק פרטי השגיאה והמכשיר. <a href="https://sentry.io/privacy/" target="_blank" rel="noopener">מדיניות הפרטיות של Sentry</a>.</li>
+    <li>ב-MyIce החשבוניות מופקות בתוכנת החשבוניות של העסק (ריווחית), ולכן הפרטים שדרושים לחשבונית עוברים גם לתוכנה הזאת.</li>
+    <li>גישה למידע שבמערכת יש רק למשתמשים המורשים של אותו עסק, לפי ההרשאות שהוגדרו להם, ולצוות Levy Platform לצורכי תחזוקה ותמיכה בלבד. לקוח רואה את ההזמנות והפרטים שלו, ולא את אלה של לקוחות אחרים.</li>
+    <li>איננו מוכרים מידע, איננו מעבירים אותו לצדדים שלישיים לצורכי שיווק, ואיננו משתמשים בו לשום מטרה מלבד הפעלת המערכת עבור העסק.</li>
+  </ul>
+
+  <h2 id="retention">כמה זמן המידע נשמר</h2>
+  <p>המידע העסקי נשמר כל עוד העסק משתמש במערכת, בהתאם להסכם בינו לבין Levy Platform ולחובות שמירת רשומות החלות עליו (למשל לצורכי הנהלת חשבונות). חשבון משתמש שהוסר מפסיק לאפשר גישה מיד; פרטי הזיהוי שלו נשמרים ביומני הפעולות של העסק, ואם מדובר בלקוח, גם ברשומות אחרות של העסק, כמו הזמנות וחשבוניות, כל עוד הרשומות האלה קיימות. טוקני התראות של מכשירים שאינם פעילים נמחקים אוטומטית.</p>
+
+  <h2>הזכויות שלך</h2>
+  <ul>
+    <li><strong>עיון ותיקון:</strong> ניתן לבקש לראות אילו פרטים שמורים עליך ולתקן אותם — דרך העסק (מנהל המערכת שלו), או ישירות מאיתנו.</li>
+    <li><strong>התראות:</strong> ניתן לכבות התראות בכל עת בהגדרות המכשיר.</li>
+    <li><strong>תלונה:</strong> ניתן לפנות לרשות להגנת הפרטיות בישראל.</li>
+  </ul>
+
+  <h2 id="delete-account">מחיקת חשבון</h2>
+  <p>כל משתמש, עובד או לקוח של העסק, יכול לבקש למחוק את החשבון שלו ב-MyIce או ב-IceAge. פונים לעסק (למנהל המערכת שלו), או אלינו באימייל <a href="mailto:matan@levy-platform.com">matan@levy-platform.com</a>. אין צורך להיכנס לאפליקציה. תוך 14 ימי עסקים אנחנו מסירים את החשבון ואת פרטי הזיהוי שאינם נדרשים לרשומות העסק, ומאשרים בכתב. מה שכבר נרשם אצל העסק, כמו הזמנות, חשבוניות ויומן הפעולות, נשאר ברשומות שלו <a href="#retention">כל עוד העסק משתמש במערכת או חייב לשמור אותן</a>.</p>
+
+  <h2>ילדים</h2>
+  <p>האפליקציות אינן מיועדות לילדים מתחת לגיל 18. איננו אוספים ביודעין מידע על ילדים.</p>
+
+  <h2>שינויים במדיניות</h2>
+  <p>אם המדיניות תשתנה באופן מהותי, נעדכן את התאריך בראש העמוד ונודיע למנהלי המערכת של העסקים שעבורם נבנו האפליקציות. הגרסה העדכנית תמיד נמצאת בכתובת <span class="mono">levy-platform.com/privacy/</span>.</p>
+
+  <h2>יצירת קשר</h2>
+  <div class="card">
+    <p style="margin:0">‏Levy Platform · מתן לוי<br>
+    אימייל: <a href="mailto:matan@levy-platform.com">matan@levy-platform.com</a><br>
+    טלפון: <a href="tel:+972546811084">054-681-1084</a></p>
+  </div>
+
+  <section class="own">
+    <h2>ומה עם האתר הזה?</h2>
+    <p>החלק הזה נוסף ב-27 בדצמבר 2026, והוא מדבר על האתר <span class="mono">levy-platform.com</span>, לא על האפליקציות שלמעלה. באתר אין עוגיות, אין כלי מדידה או מעקב, ואין טופס ששולח אלינו פרטים. מה שכותבים בהדגמה נשאר בדפדפן, עד ששולחים את ההודעה בוואטסאפ או את הקישור לשותף. שם העסק ומה שסומן כתובים אז בתוך ההודעה ובתוך הקישור. האתר מאוחסן ב-GitHub Pages, ו-GitHub שומרת כתובות IP של מבקרים לצורכי אבטחה (<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages" target="_blank" rel="noopener">הסבר של GitHub, באנגלית</a>). מכינת אמירנט, שנמצאת בכתובת <span class="mono">levy-platform.com/amirnet</span>, היא אפליקציה נפרדת.</p>
+    <div id="en" lang="en" dir="ltr">
+      <h2>This website, in short</h2>
+      <p>This part is about the site <span class="mono">levy-platform.com</span>, not about the apps above. The site uses no cookies, does not track visitors, and has no form that sends us your details. What you type in the demo stays in your browser until you send the WhatsApp message or share the link. The business name and what you selected are then part of the message and of the link. The site is hosted on GitHub Pages, and GitHub logs visitors’ IP addresses for security (<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages" target="_blank" rel="noopener">GitHub’s explanation</a>). The Amirnet prep app (in Hebrew), at <span class="mono">levy-platform.com/amirnet</span>, is a separate app.</p>
+      <p><a href="../en/">Back to the English site</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot">
+    <div>Levy Platform</div>
+    <div><a href="../accessibility/">הצהרת נגישות</a></div>
+    <div>levy-platform.com · © 2026</div>
+  </div>
+</footer>
+
+</body>
+</html>
